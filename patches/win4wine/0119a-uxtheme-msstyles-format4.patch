@@ -1,23 +1,15 @@
 diff --git a/dlls/uxtheme/msstyles.c b/dlls/uxtheme/msstyles.c
-index ed81369e4..133b000a9 100644
+index ed81369e4..167983e90 100644
 --- a/dlls/uxtheme/msstyles.c
 +++ b/dlls/uxtheme/msstyles.c
-@@ -48,6 +48,7 @@ static void MSSTYLES_ParseThemeIni(PTHEME_FILE tf, BOOL setMetrics);
- static HRESULT MSSTYLES_GetFont (LPCWSTR lpStringStart, LPCWSTR lpStringEnd, LPCWSTR *lpValEnd, LOGFONTW* logfont);
- 
- #define MSSTYLES_VERSION 0x0003
-+#define MSSTYLES_VERSION_V4 0x0004
- 
- #define THEME_CLASS_SIGNATURE 0x12bc6d83
- 
-@@ -225,6 +226,12 @@ void MSSTYLES_CloseThemeFile(PTHEME_FILE tf)
+@@ -225,6 +225,12 @@ void MSSTYLES_CloseThemeFile(PTHEME_FILE tf)
      }
  }
  
 +/* Whether the active visual style is Vista's and Windows 7's (format 4) */
 +BOOL MSSTYLES_ActiveThemeFormat4(void)
 +{
-+    return tfActiveTheme && tfActiveTheme->version == MSSTYLES_VERSION_V4;
++    return FALSE;
 +}
 +
  /***********************************************************************
