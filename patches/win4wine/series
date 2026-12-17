@@ -6,6 +6,7 @@
 0006-uxtheme-empty-window-theme.patch
 0007-uxtheme-shared-theme-images.patch
 0019-include-external-shell-check.patch
+0019a-win4wine-includes.patch
 0020-explorer-external-shell.patch
 0024-user32-external-session-request.patch
 0026-user32-shell-hook-subscriptions.patch
