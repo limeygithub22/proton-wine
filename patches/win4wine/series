@@ -27,6 +27,7 @@
 0093-user32-external-reactos-dialog-resource-names.patch
 0119-uxtheme-min-part-size.patch
 0127-user32-external-dt-prefixonly.patch
+0130-comctl32-iswin7shell.patch
 0131-comctl32-external-win7-listview.patch
 0132-user32-external-win7-system-icons.patch
 0154-user32-external-xp-plain-comctl32-classes.patch

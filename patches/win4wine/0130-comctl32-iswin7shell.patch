@@ -1,0 +1,39 @@
+diff --git a/dlls/comctl32/comctl32.h b/dlls/comctl32/comctl32.h
+index 249befa3c..971bd17cd 100644
+--- a/dlls/comctl32/comctl32.h
++++ b/dlls/comctl32/comctl32.h
+@@ -253,6 +253,7 @@ extern void LISTBOX_Register(void);
+ extern void SYSLINK_Register(void);
+ extern void STATIC_Register(void);
+ #endif
++extern BOOL COMCTL32_IsWin7Shell(void);
+ extern void ANIMATE_Register(void);
+ extern void COMBOEX_Register(void);
+ extern void DATETIME_Register(void);
+diff --git a/dlls/comctl32/commctrl.c b/dlls/comctl32/commctrl.c
+index 80404b899..f150ca7e0 100644
+--- a/dlls/comctl32/commctrl.c
++++ b/dlls/comctl32/commctrl.c
+@@ -69,6 +69,7 @@
+ #include "winreg.h"
+ #include "comctl32.h"
+ #include "wine/debug.h"
++#include "wine/win4wine.h"
+ 
+ WINE_DEFAULT_DEBUG_CHANNEL(commctrl);
+ 
+@@ -166,6 +167,14 @@ static void unregister_classes(void)
+     }
+ }
+ 
++/* Whether the process runs in the Windows 7 shell session (win4wine). */
++BOOL COMCTL32_IsWin7Shell(void)
++{
++    static int win7 = -1;
++    if (win7 < 0) win7 = win4wine_shell() == WIN4WINE_SHELL_WIN7;
++    return win7;
++}
++
+ BOOL WINAPI RegisterClassNameW(const WCHAR *class)
+ {
+     int min = 0, max = ARRAY_SIZE(classes) - 1;
