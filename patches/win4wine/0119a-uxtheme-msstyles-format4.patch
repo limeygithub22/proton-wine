@@ -1,0 +1,37 @@
+diff --git a/dlls/uxtheme/msstyles.c b/dlls/uxtheme/msstyles.c
+index ed81369e4..133b000a9 100644
+--- a/dlls/uxtheme/msstyles.c
++++ b/dlls/uxtheme/msstyles.c
+@@ -48,6 +48,7 @@ static void MSSTYLES_ParseThemeIni(PTHEME_FILE tf, BOOL setMetrics);
+ static HRESULT MSSTYLES_GetFont (LPCWSTR lpStringStart, LPCWSTR lpStringEnd, LPCWSTR *lpValEnd, LOGFONTW* logfont);
+ 
+ #define MSSTYLES_VERSION 0x0003
++#define MSSTYLES_VERSION_V4 0x0004
+ 
+ #define THEME_CLASS_SIGNATURE 0x12bc6d83
+ 
+@@ -225,6 +226,12 @@ void MSSTYLES_CloseThemeFile(PTHEME_FILE tf)
+     }
+ }
+ 
++/* Whether the active visual style is Vista's and Windows 7's (format 4) */
++BOOL MSSTYLES_ActiveThemeFormat4(void)
++{
++    return tfActiveTheme && tfActiveTheme->version == MSSTYLES_VERSION_V4;
++}
++
+ /***********************************************************************
+  *      MSSTYLES_SetActiveTheme
+  *
+diff --git a/dlls/uxtheme/msstyles.h b/dlls/uxtheme/msstyles.h
+index 25380af40..e1dc75d84 100644
+--- a/dlls/uxtheme/msstyles.h
++++ b/dlls/uxtheme/msstyles.h
+@@ -92,6 +92,7 @@ typedef struct _UXINI_FILE *PUXINI_FILE;
+ 
+ HRESULT MSSTYLES_OpenThemeFile(LPCWSTR lpThemeFile, LPCWSTR pszColorName, LPCWSTR pszSizeName, PTHEME_FILE *tf);
+ void MSSTYLES_CloseThemeFile(PTHEME_FILE tf);
++BOOL MSSTYLES_ActiveThemeFormat4(void);
+ HRESULT MSSTYLES_SetActiveTheme(PTHEME_FILE tf, BOOL setMetrics);
+ PTHEME_CLASS MSSTYLES_OpenThemeClass(LPCWSTR pszAppName, LPCWSTR pszClassList, UINT dpi);
+ HRESULT MSSTYLES_CloseThemeClass(PTHEME_CLASS tc);
