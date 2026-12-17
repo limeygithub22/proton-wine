@@ -10,18 +10,6 @@ index a754720ca..967a50559 100644
  
  WINE_DEFAULT_DEBUG_CHANNEL(class);
  
-diff --git a/dlls/user32/cursoricon.c b/dlls/user32/cursoricon.c
-index c9a5ef8d9..c990a98d7 100644
---- a/dlls/user32/cursoricon.c
-+++ b/dlls/user32/cursoricon.c
-@@ -31,6 +31,7 @@
- #include "controls.h"
- #include "wine/exception.h"
- #include "wine/debug.h"
-+#include "wine/win4wine.h"
- 
- WINE_DEFAULT_DEBUG_CHANNEL(cursor);
- WINE_DECLARE_DEBUG_CHANNEL(icon);
 diff --git a/dlls/user32/dialog.c b/dlls/user32/dialog.c
 index ad530d7dd..db0b2bb3c 100644
 --- a/dlls/user32/dialog.c
@@ -33,18 +21,6 @@ index ad530d7dd..db0b2bb3c 100644
 +#include "wine/win4wine.h"
  
  WINE_DEFAULT_DEBUG_CHANNEL(dialog);
- 
-diff --git a/dlls/user32/text.c b/dlls/user32/text.c
-index b757109c9..ba805850a 100644
---- a/dlls/user32/text.c
-+++ b/dlls/user32/text.c
-@@ -37,6 +37,7 @@
- #include "usp10.h"
- #include "user_private.h"
- #include "wine/debug.h"
-+#include "wine/win4wine.h"
- 
- WINE_DEFAULT_DEBUG_CHANNEL(text);
  
 diff --git a/dlls/user32/uitools.c b/dlls/user32/uitools.c
 index a8f3a0af8..c738d41dc 100644
@@ -58,18 +34,6 @@ index a8f3a0af8..c738d41dc 100644
  
  WINE_DEFAULT_DEBUG_CHANNEL(graphics);
  
-diff --git a/dlls/user32/win.c b/dlls/user32/win.c
-index cef0beeac..3ae9c1d89 100644
---- a/dlls/user32/win.c
-+++ b/dlls/user32/win.c
-@@ -26,6 +26,7 @@
- #include "wine/asm.h"
- #include "wine/exception.h"
- #include "wine/debug.h"
-+#include "wine/win4wine.h"
- 
- WINE_DEFAULT_DEBUG_CHANNEL(win);
- 
 diff --git a/dlls/uxtheme/draw.c b/dlls/uxtheme/draw.c
 index 91406407e..c8b880ddd 100644
 --- a/dlls/uxtheme/draw.c
@@ -77,18 +41,6 @@ index 91406407e..c8b880ddd 100644
 @@ -38,6 +38,7 @@
  #include "uxthemedll.h"
  
- #include "wine/debug.h"
-+#include "wine/win4wine.h"
- 
- WINE_DEFAULT_DEBUG_CHANNEL(uxtheme);
- 
-diff --git a/dlls/uxtheme/msstyles.c b/dlls/uxtheme/msstyles.c
-index ed81369e4..658b5e270 100644
---- a/dlls/uxtheme/msstyles.c
-+++ b/dlls/uxtheme/msstyles.c
-@@ -34,6 +34,7 @@
- 
- #include "wine/exception.h"
  #include "wine/debug.h"
 +#include "wine/win4wine.h"
  
